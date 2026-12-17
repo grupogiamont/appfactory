@@ -52,6 +52,24 @@
       <div class="barra" id="barra-p" role="progressbar" aria-valuemin="1" aria-valuemax="10" aria-valuenow="1"><i id="barra"></i></div>
       <span id="contador" aria-hidden="true">1 / 10</span>
     </div>
+    <!-- Modo «reparar»: el ticket ya existe y falta un audio -->
+    <div class="tarjeta reparar-info oculto" id="reparar-info" role="region" aria-labelledby="reparar-titulo">
+      <h2 class="etq" id="reparar-titulo"><span data-t="reparar.titulo">Tu idea ya está registrada</span> · <span id="reparar-id"></span></h2>
+      <p data-t="reparar.p">Falta un audio que no hemos podido recibir. Vuelve a grabarlo o súbelo, o sigue sin él.</p>
+      <div class="enlace-caja" id="reparar-enlace-caja">
+        <label for="reparar-enlace" data-t="hecho.enlace">Tu enlace privado de seguimiento</label>
+        <div class="enlace-fila">
+          <input type="text" id="reparar-enlace" readonly spellcheck="false">
+          <button type="button" class="btn-sec btn-peq" id="reparar-copiar" data-t="hecho.copiar">Copiar enlace</button>
+        </div>
+        <p class="copiado" id="reparar-copiado" role="status" aria-live="polite"></p>
+      </div>
+      <div class="acciones-reparar">
+        <button type="button" class="btn-sec btn-peq" id="regrabar" data-t="reparar.regrabar">Volver a grabar o subir</button>
+        <button type="button" class="btn-sec btn-peq" id="sin-audio" data-t="reparar.sinAudio">Seguir sin este audio</button>
+        <a class="btn-sec btn-peq" id="reparar-ver" href="t/" data-t="reparar.ver">Ver seguimiento</a>
+      </div>
+    </div>
     <form class="tarjeta" id="tarjeta" novalidate>
       <fieldset class="fs" id="campos-q"><div id="pregunta"></div></fieldset>
       <p class="aviso" id="aviso" role="alert"></p>
@@ -79,7 +97,8 @@
   <section class="centro oculto" id="hecho" aria-labelledby="hecho-titulo">
     <div class="tarjeta">
       <div class="sello hex" aria-hidden="true">✓</div>
-      <h2 id="hecho-titulo" tabindex="-1"><span data-t="hecho.titulo">Recibido. Tu ticket es</span> <span class="oro" id="hecho-id"></span></h2>
+      <h2 id="hecho-titulo" tabindex="-1"><span id="hecho-tit-texto" data-t="hecho.titulo">Recibido. Tu ticket es</span> <span class="oro" id="hecho-id"></span></h2>
+      <p class="nota-hecho oculto" id="hecho-nota" data-t="hecho.sinAudio"></p>
       <div id="hecho-con-enlace">
         <p data-t="hecho.p">Guarda este enlace privado.</p>
         <div class="enlace-caja">

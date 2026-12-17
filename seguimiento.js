@@ -104,23 +104,33 @@
     mostrar('s-ticket');
   }
 
+  // Si el fragmento cambia (hashchange) mientras hay una carga en curso, al terminar se vuelve a cargar
+  // con el token nuevo: la respuesta del token viejo se descarta.
+  let otraVez = false;
   async function cargar(enfocar) {
-    if (cargando) return;
+    if (cargando) { otraVez = true; return; }
     cargando = true;
+    otraVez = false;
     token = leerToken();
     error = null;
-    if (!token) { cargando = false; error = 'noEncontrado'; pintarError(); return; }
+    if (!token) { cargando = false; error = 'noEncontrado'; datos = null; pintarError(); return; }
     if (!datos) mostrar('s-cargando');
+    const usado = token;
     let r;
     try {
+      const ctl = new AbortController();
+      const tope = setTimeout(() => ctl.abort(), 20e3);
       r = await fetch(`${window.AF.API}/seguimiento`, {
-        headers: { Authorization: `Bearer ${token}` }, cache: 'no-store', referrerPolicy: 'no-referrer',
-      });
+        headers: { Authorization: `Bearer ${usado}` }, cache: 'no-store', referrerPolicy: 'no-referrer', signal: ctl.signal,
+      }).finally(() => clearTimeout(tope));
     } catch (e) { r = null; }
+    let nuevos = null;
+    if (r && r.ok) nuevos = await r.json().catch(() => null);
     cargando = false;
+    if (otraVez || leerToken() !== usado) { datos = null; cargar(true); return; }
     if (!r || r.status >= 500) { error = 'sinRed'; datos = null; pintarError(); return; }
     if (r.status === 404 || !r.ok) { error = 'noEncontrado'; datos = null; pintarError(); if (enfocar) $('#error-titulo').focus(); return; }
-    datos = await r.json().catch(() => null);
+    datos = nuevos;
     if (!datos || typeof datos.id !== 'string') { error = 'sinRed'; datos = null; pintarError(); return; }
     pintarTicket();
     if (enfocar) $('#seg-titulo').focus();

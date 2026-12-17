@@ -151,6 +151,14 @@ textarea { min-height: 150px; resize: vertical; }
 .estado-envio { margin: 14px 0 0; text-align: center; color: var(--oro-claro); font-weight: 700; }
 .estado-envio:empty { display: none; }
 
+/* modo «reparar» */
+.reparar-info { margin-bottom: 18px; border-color: #5a440c; }
+.reparar-info p { margin: 0 0 6px; color: var(--tinta-2); }
+.reparar-info .enlace-caja { margin: 12px 0 0; }
+.reparar-info .copiado { min-height: 1.4em; margin: 6px 0 0; font-size: 15px; color: var(--ok); }
+.acciones-reparar { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+.nota-hecho { color: var(--oro-claro) !important; }
+
 /* pendiente, hecho y no encontrado */
 .centro { max-width: 680px; margin: 7vh auto 0; text-align: center; }
 .sello { width: 120px; height: 120px; margin: 0 auto 20px; font-size: 46px; }
