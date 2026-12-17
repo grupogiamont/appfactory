@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://apidev.forzinova.com http://127.0.0.1:3901; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>Seguimiento de tu idea · App Factory · Forzinova</title>
+<meta name="theme-color" content="#050a14">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/fuentes/fuentes.css">
+<link rel="stylesheet" href="../estilo.css">
+<script src="../textos.js" defer></script>
+<script src="../seguimiento.js" defer></script>
+</head>
+<body data-titulo="pagina.tituloSeg">
+<a class="saltar" href="#principal" data-t="saltar">Saltar al contenido</a>
+
+<header class="cab">
+  <a class="marca" href="../" data-t-aria="marca.inicio" aria-label="Forzinova App Factory, inicio"><img class="logo-fz" src="../marca/forzinova-logo.svg" alt="" width="40" height="40"><span>FORZINOVA</span><em>App Factory</em></a>
+  <div class="idioma" role="group" data-t-aria="idioma.grupo" aria-label="Idioma">
+    <button type="button" data-idioma="es" aria-pressed="true" lang="es">ES</button>
+    <button type="button" data-idioma="en" aria-pressed="false" lang="en">EN</button>
+  </div>
+</header>
+
+<main id="principal" class="vista" tabindex="-1">
+  <!-- Cargando -->
+  <section class="centro" id="s-cargando">
+    <p role="status" aria-live="polite" data-t="seg.cargando">Cargando tu seguimiento…</p>
+  </section>
+
+  <!-- No encontrado / sin conexión -->
+  <section class="centro oculto" id="s-error" aria-labelledby="error-titulo">
+    <div class="tarjeta">
+      <div class="sello hex gris" aria-hidden="true">?</div>
+      <h1 id="error-titulo" tabindex="-1"></h1>
+      <p id="error-p"></p>
+      <div class="acciones-centro">
+        <button type="button" class="btn oculto" id="reintentar-seg" data-t="seg.reintentar">Reintentar</button>
+        <a class="btn-sec oculto" id="ultimo-guardado" href="./" data-t="seg.ultimo">Abrir el último enlace guardado en este navegador</a>
+        <a class="btn-sec" href="../" data-t="seg.nueva">Contar una idea</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seguimiento (vista 2 del borrador, sin calendario) -->
+  <section class="seguimiento oculto" id="s-ticket" aria-labelledby="seg-titulo">
+    <div class="tarjeta">
+      <p class="etq" id="seg-etq"></p>
+      <h1 id="seg-titulo" tabindex="-1"></h1>
+      <p class="descripcion" id="seg-desc"></p>
+      <div class="mensaje oculto" id="seg-mensaje">
+        <p class="etq" data-t="seg.mensaje">Mensaje de Forzinova</p>
+        <p id="seg-mensaje-texto"></p>
+      </div>
+      <form class="responder oculto" id="seg-responder" novalidate>
+        <label for="seg-respuesta" data-t="seg.responder">Tu respuesta</label>
+        <textarea id="seg-respuesta" maxlength="4000" aria-describedby="seg-resp-aviso"></textarea>
+        <p class="err" id="seg-resp-aviso" role="alert"></p>
+        <button type="submit" class="btn" id="seg-enviar" data-t="seg.enviarRespuesta">Enviar respuesta</button>
+      </form>
+      <p class="ok-msg" id="seg-ok" role="status" aria-live="polite"></p>
+    </div>
+    <div class="tarjeta">
+      <h2 class="etq" data-t="seg.lineaTitulo">En qué punto está</h2>
+      <ol class="linea" id="seg-linea"></ol>
+    </div>
+    <div class="barra-seg">
+      <button type="button" class="btn-sec btn-peq" id="seg-actualizar" data-t="seg.actualizar">Actualizar</button>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <p data-t="pie.sede">Forzinova · San Antonio de los Altos (Venezuela)</p>
+  <p><span data-t="pie.contacto">Contacto:</span> <a href="mailto:appfactory@forzinova.com">appfactory@forzinova.com</a> · <a href="https://forzinova.com/privacidad/#app-factory" data-t="pie.privacidad">Privacidad</a></p>
+</footer>
+</body>
+</html>

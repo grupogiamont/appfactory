@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://apidev.forzinova.com http://127.0.0.1:3901; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>App Factory · Forzinova · Cuéntanos tu idea</title>
+<meta name="description" content="Cuéntanos tu idea de app, web o negocio por escrito o con tu voz. Forzinova la revisa y te envía una propuesta con precio y plazos.">
+<meta name="theme-color" content="#050a14">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/fuentes/fuentes.css">
+<link rel="stylesheet" href="estilo.css">
+<script src="textos.js" defer></script>
+<script src="formulario.js" defer></script>
+</head>
+<body data-titulo="pagina.titulo">
+<a class="saltar" href="#principal" data-t="saltar">Saltar al contenido</a>
+
+<header class="cab">
+  <a class="marca" href="./" data-t-aria="marca.inicio" aria-label="Forzinova App Factory, inicio"><img class="logo-fz" src="marca/forzinova-logo.svg" alt="" width="40" height="40"><span>FORZINOVA</span><em>App Factory</em></a>
+  <div class="idioma" role="group" data-t-aria="idioma.grupo" aria-label="Idioma">
+    <button type="button" data-idioma="es" aria-pressed="true" lang="es">ES</button>
+    <button type="button" data-idioma="en" aria-pressed="false" lang="en">EN</button>
+  </div>
+</header>
+
+<main id="principal" class="vista" tabindex="-1">
+
+  <!-- Portada -->
+  <section class="intro" id="intro" aria-labelledby="intro-titulo">
+    <h1 id="intro-titulo" tabindex="-1"><span data-t="intro.h1a">Cuéntanos tu idea.</span><br><span class="oro" data-t="intro.h1b">Nosotros la construimos.</span></h1>
+    <p data-t="intro.p">Responde unas preguntas por escrito o con tu voz.</p>
+    <ol class="pasos-mini">
+      <li><span class="hex" aria-hidden="true">1</span><span data-t="intro.paso1">Nos cuentas tu idea</span></li>
+      <li><span class="hex" aria-hidden="true">2</span><span data-t="intro.paso2">La revisamos</span></li>
+      <li><span class="hex" aria-hidden="true">3</span><span data-t="intro.paso3">Reunión de feedback</span></li>
+      <li><span class="hex" aria-hidden="true">4</span><span data-t="intro.paso4">Propuesta con precio</span></li>
+    </ol>
+    <p class="borrador-aviso oculto" id="borrador-aviso" data-t="intro.hayBorrador">Tienes una idea a medio contar guardada en este navegador.</p>
+    <div class="acciones-intro">
+      <button type="button" class="btn" id="empezar" data-t="intro.empezar">Empezar</button>
+      <button type="button" class="btn oculto" id="continuar" data-t="intro.continuar">Continuar donde lo dejaste</button>
+      <button type="button" class="btn-sec oculto" id="de-nuevo" data-t="intro.deNuevo">Empezar de nuevo</button>
+    </div>
+    <a class="ultimo oculto" id="ultimo-seg" href="t/" data-t="intro.ultimo">Ver el seguimiento de mi última idea</a>
+  </section>
+
+  <!-- Asistente: una pregunta por pantalla -->
+  <section class="asistente oculto" id="asistente" aria-labelledby="q-titulo">
+    <div class="progreso">
+      <div class="barra" id="barra-p" role="progressbar" aria-valuemin="1" aria-valuemax="10" aria-valuenow="1"><i id="barra"></i></div>
+      <span id="contador" aria-hidden="true">1 / 10</span>
+    </div>
+    <form class="tarjeta" id="tarjeta" novalidate>
+      <fieldset class="fs" id="campos-q"><div id="pregunta"></div></fieldset>
+      <p class="aviso" id="aviso" role="alert"></p>
+    </form>
+    <div class="nav-pasos">
+      <button type="button" class="btn-sec" id="atras" data-t="nav.atras">← Atrás</button>
+      <span class="guardado" id="guardado" aria-live="polite" data-t="nav.guardado">Borrador guardado en este navegador</span>
+      <button type="button" class="btn" id="siguiente" data-t="nav.siguiente">Siguiente →</button>
+    </div>
+    <p class="estado-envio" id="estado-envio" aria-live="polite"></p>
+  </section>
+
+  <!-- Envío pendiente (sin conexión o servidor caído) -->
+  <section class="centro oculto" id="pendiente" aria-labelledby="pendiente-titulo">
+    <div class="tarjeta">
+      <div class="sello hex" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></div>
+      <h2 id="pendiente-titulo" tabindex="-1" data-t="envio.titulo">Tu idea está a salvo</h2>
+      <p id="pendiente-msg" role="status" aria-live="polite"></p>
+      <p class="proximo" id="pendiente-proximo"></p>
+      <button type="button" class="btn" id="reintentar" data-t="envio.reintentar">Reintentar ahora</button>
+    </div>
+  </section>
+
+  <!-- Envío terminado -->
+  <section class="centro oculto" id="hecho" aria-labelledby="hecho-titulo">
+    <div class="tarjeta">
+      <div class="sello hex" aria-hidden="true">✓</div>
+      <h2 id="hecho-titulo" tabindex="-1"><span data-t="hecho.titulo">Recibido. Tu ticket es</span> <span class="oro" id="hecho-id"></span></h2>
+      <div id="hecho-con-enlace">
+        <p data-t="hecho.p">Guarda este enlace privado.</p>
+        <div class="enlace-caja">
+          <label for="hecho-enlace" data-t="hecho.enlace">Tu enlace privado de seguimiento</label>
+          <div class="enlace-fila">
+            <input type="text" id="hecho-enlace" readonly spellcheck="false">
+            <button type="button" class="btn-sec" id="copiar" data-t="hecho.copiar">Copiar enlace</button>
+          </div>
+        </div>
+        <p class="copiado" id="copiado" role="status" aria-live="polite"></p>
+      </div>
+      <p class="oculto" id="hecho-trampa" data-t="hecho.trampa">Hemos recibido tu envío.</p>
+      <div class="acciones-centro">
+        <a class="btn" id="ver-seg" href="t/" data-t="hecho.ver">Ver mi seguimiento →</a>
+        <button type="button" class="btn-sec" id="otra" data-t="hecho.otra">Contar otra idea</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <p data-t="pie.sede">Forzinova · San Antonio de los Altos (Venezuela)</p>
+  <p><span data-t="pie.contacto">Contacto:</span> <a href="mailto:appfactory@forzinova.com">appfactory@forzinova.com</a> · <a href="https://forzinova.com/privacidad/#app-factory" data-t="pie.privacidad">Privacidad</a></p>
+</footer>
+</body>
+</html>
